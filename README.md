@@ -99,6 +99,8 @@ This is a small student project, not a banking app. It has no exchange rate conv
 
 ## Reviewed implementation commit
 
-`REPLACE_WITH_REAL_COMMIT_HASH_AFTER_YOU_COMMIT`
+## Reviewed Implementation Commit
 
-After reviewing the project and committing the implementation, copy the real hash using `git rev-parse HEAD`. Put that hash here in a **second, documentation-only commit** (the exact hash of a commit cannot normally appear inside that same commit's README).
+The completed Practice 2 implementation is recorded in commit:
+
+`ac7154e6e6bbcc4307822ba6846e18e0364f5379`
