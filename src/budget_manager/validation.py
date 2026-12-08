@@ -33,7 +33,7 @@ def validate_transaction(record):
     if not isfinite(amount) or amount <= 0:
         raise ValueError("amount must be a finite number greater than 0")
     currency = str(record["currency"]).strip().upper()
-    if currency != "EUR":
-        raise ValueError("currency must be EUR (conversion is not supported)")
+    if currency not in {"EUR", "USD", "GBP"}:
+        raise ValueError("currency must be EUR, USD or GBP (conversion is not supported)")
     return {"id": transaction_id, "date": day, "kind": kind,
             "category": category, "amount": round(amount, 2), "currency": currency}

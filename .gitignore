@@ -2,8 +2,10 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+.pytest_cache/
 .env
 .vscode/
 .idea/
-.DS_Store
-Thumbs.db
+*.tmp
+data/transactions.csv
+backups/

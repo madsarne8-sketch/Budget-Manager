@@ -1,4 +1,12 @@
 id,date,kind,category,amount,currency
-T001,2026-09-04,expense,food,18.50,EUR
-T002,2026-09-05,expense,food,-9,EUR
-T003,2026-09-06,expense,unknown,10,EUR
+T101,2026-09-01,income,salary,1000,EUR
+T102,2026-09-02,expense,food,10,EUR
+T102,2026-09-03,expense,food,12,EUR
+T103,2026-02-30,expense,food,20,EUR
+T104,2026-09-05,expense,food,not a number,EUR
+T105,2026-09-06,expense,health,-5,EUR
+T106,2026-09-07,expense,transport,0,EUR
+,2026-09-08,expense,food,15,EUR
+T108,2026-09-09,withdrawal,,NaN,CAD
+T109,2026-09-10,expense,food,inf,EUR
+T110,2026-09-11,expense,food,8,USD

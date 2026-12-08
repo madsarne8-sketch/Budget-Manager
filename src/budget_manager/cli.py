@@ -6,6 +6,7 @@ from pathlib import Path
 from .services import next_id, add_transaction, filter_transactions, summary
 from .storage import load_transactions, save_transactions, backup_transactions
 from .validation import CATEGORIES
+from .analysis import load_and_validate, filter_valid, overview, monthly_summary, expense_ranking, export_reports
 
 DEFAULT_FILE = Path(__file__).resolve().parents[2] / "data" / "transactions.csv"
 
@@ -25,6 +26,15 @@ def build_parser():
     commands.add_parser("summary", help="Show total income, expenses and balance")
     backup = commands.add_parser("backup", help="Save verified JSON backup, without overwriting")
     backup.add_argument("destination", type=Path)
+    analyze = commands.add_parser("analyze", help="Analyse a CSV file using pandas")
+    analyze.add_argument("source", type=Path)
+    analyze.add_argument("--month", help="Filter by YYYY-MM")
+    analyze.add_argument("--category", help="Filter by category")
+    export = commands.add_parser("export", help="Export pandas monthly and category reports")
+    export.add_argument("source", type=Path)
+    export.add_argument("--output-dir", type=Path, default=Path("exports"))
+    export.add_argument("--month", help="Filter by YYYY-MM")
+    export.add_argument("--category", help="Filter by category")
     return parser
 
 
@@ -32,6 +42,29 @@ def main(argv=None):
     parser = build_parser()
     args = parser.parse_args(argv)
     try:
+        if args.command in ("analyze", "export"):
+            report = load_and_validate(args.source)
+            valid = filter_valid(report.valid, args.month, args.category)
+            print(f"Input rows: {report.total} | Valid: {len(report.valid)} | Invalid: {len(report.invalid)} | Included: {len(valid)}")
+            for issue in report.invalid:
+                print(f"Row {issue['row']} (ID: {issue['id'] or 'missing'}): {issue['reasons']}")
+            if args.command == "analyze":
+                def display(title, frame):
+                    print(f"\n{title}:")
+                    print(frame.to_string(index=False, na_rep="N/A") if not frame.empty else "No matching transactions.")
+                display("Overview by currency", overview(valid))
+                display("Monthly summary", monthly_summary(valid))
+                ranking = expense_ranking(valid)
+                display("Expense ranking (share of expenses in same currency)", ranking)
+                without_expenses = set(valid["currency"].unique()) - set(ranking["currency"].unique())
+                for currency in sorted(without_expenses):
+                    print(f"{currency} category percentages: N/A (total {currency} expenses = 0)")
+                if args.month or args.category:
+                    display("Filtered transactions", valid)
+            else:
+                a, b = export_reports(valid, args.source, args.output_dir)
+                print(f"Exported: {a} and {b}")
+            return 0
         if args.command == "backup":
             count = backup_transactions(args.file, args.destination)
             print(f"Backup created: {args.destination} ({count} transactions)")

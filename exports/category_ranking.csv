@@ -1,0 +1,13 @@
+currency,category,expenses,percentage
+EUR,housing,2400.0,73.96
+EUR,food,368.0,11.34
+EUR,shopping,190.0,5.86
+EUR,transport,107.0,3.3
+EUR,entertainment,105.0,3.24
+EUR,health,75.0,2.31
+USD,housing,1220.0,78.46
+USD,food,175.0,11.25
+USD,entertainment,65.0,4.18
+USD,shopping,40.0,2.57
+USD,transport,30.0,1.93
+USD,health,25.0,1.61
